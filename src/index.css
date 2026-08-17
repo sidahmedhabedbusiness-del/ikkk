@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --font-body: "Tajawal", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Cairo", "Tajawal", ui-sans-serif, system-ui, sans-serif;
+  --font-almarai: "Almarai", "Tajawal", ui-sans-serif, sans-serif;
+  --font-changa: "Changa", "Tajawal", ui-sans-serif, sans-serif;
+
+  --color-paper: #faf9f7;
+  --color-ink-50: #f5f4f8;
+  --color-ink-100: #eceaf2;
+  --color-ink-200: #dbd8e6;
+  --color-ink-300: #bdb9cf;
+  --color-ink-400: #8f8ba6;
+  --color-ink-500: #6d6887;
+  --color-ink-600: #514c6b;
+  --color-ink-700: #3a3457;
+  --color-ink-800: #262041;
+  --color-ink-900: #17142b;
+  --color-ink-950: #0f0d1d;
+
+  --color-primary-50: #f3f0fe;
+  --color-primary-100: #e7e1fd;
+  --color-primary-200: #cfc4fb;
+  --color-primary-300: #ad9bf7;
+  --color-primary-400: #8f73f2;
+  --color-primary-500: #6c4df6;
+  --color-primary-600: #5b39e8;
+  --color-primary-700: #4a2cc4;
+  --color-primary-800: #3b2599;
+  --color-primary-900: #2b1b6e;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-paper text-ink-900 font-body antialiased;
+}
+
+::selection {
+  background: rgba(108, 77, 246, 0.25);
+}
+
+/* Slim scrollbars (visual only, safe with utilities) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-300) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-ink-300);
+  border-radius: 99px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -16px, 0); }
+}
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-40px, 30px) scale(1.08); }
+}
+.animate-drift {
+  animation: drift 14s ease-in-out infinite;
+}
+
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(23, 20, 43, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
